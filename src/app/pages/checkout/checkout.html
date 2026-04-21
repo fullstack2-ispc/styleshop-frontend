@@ -1,0 +1,81 @@
+<main class="section">
+  <div class="container">
+    <h2 class="mb-4">Checkout</h2>
+
+    <div class="row">
+
+      <!-- Formulario -->
+      <div class="col-12 col-md-7">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+          <div class="form-group">
+            <label for="name">Nombre completo</label>
+            <input
+              id="name"
+              type="text"
+              class="form-control"
+              formControlName="name"
+            />
+            @if (form.get('name')?.invalid && form.get('name')?.touched) {
+              <small class="text-danger">El nombre es obligatorio.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              class="form-control"
+              formControlName="email"
+            />
+            @if (form.get('email')?.invalid && form.get('email')?.touched) {
+              <small class="text-danger">Ingresá un email válido.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="address">Dirección</label>
+            <input
+              id="address"
+              type="text"
+              class="form-control"
+              formControlName="address"
+            />
+            @if (form.get('address')?.invalid && form.get('address')?.touched) {
+              <small class="text-danger">La dirección es obligatoria.</small>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary w-100 mt-3"
+            [disabled]="form.invalid"
+          >
+            Confirmar compra
+          </button>
+
+        </form>
+      </div>
+
+      <!-- Resumen del carrito -->
+      <div class="col-12 col-md-5">
+        <div class="card p-3">
+          <h3 class="mb-3">Resumen</h3>
+          @for (item of cartService.cartItems(); track item.product.id) {
+            <div class="cart-item">
+              <span>{{ item.product.name }} x{{ item.quantity }}</span>
+              <span>${{ item.product.price * item.quantity | number }}</span>
+            </div>
+          }
+          <hr />
+          <div class="d-flex justify-content-between">
+            <strong>Total</strong>
+            <strong>${{ cartService.total() | number }}</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
